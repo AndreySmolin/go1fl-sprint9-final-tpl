@@ -1,83 +1,55 @@
 package main
 
 import (
-	"slices"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
 
 func TestGenerateRandomElements(t *testing.T) {
-	list := []int{0, 1, -5, 1000000, 50}
-	data, err := generateRandomElements(list[0])
-	assert.Error(t, err)
-	assert.Nil(t, data)
+	var listA = []struct {
+		in  int
+		out int
+	}{{0, 0},
+		{1, 1},
+		{-5, 0},
+		{1000000, 1000000},
+		{50, 50},
+	}
+	for _, l := range listA {
+		assert.Equal(t, l.out, len(generateRandomElements(l.in)))
+	}
 
-	data, err = generateRandomElements(list[1])
-	assert.NoError(t, err)
-	assert.Equal(t, list[1], len(data))
-
-	data, err = generateRandomElements(list[2])
-	assert.Error(t, err)
-	assert.Nil(t, data)
-
-	data, err = generateRandomElements(list[3])
-	assert.NoError(t, err)
-	assert.Equal(t, list[3], len(data))
-
-	data, err = generateRandomElements(list[4])
-	assert.NoError(t, err)
-	assert.Equal(t, list[4], len(data))
 }
 
 func TestMaximum(t *testing.T) {
-	list := [][]int{
-		{},
-		{0},
-		{1},
-		{23, 45, 56},
-		{37, 56, 78, 43},
-		{5, 5, 5, 5},
-		{-5, -6, 5},
+	var listB = []struct {
+		in  []int
+		out int
+	}{{[]int{0}, 0},
+		{[]int{1}, 1},
+		{[]int{23, 45, 56}, 56},
+		{[]int{37, 56, 78, 43}, 78},
+		{[]int{5, 5, 5, 5}, 5},
+		{[]int{-5, -6, 5}, 5},
 	}
-
-	max, err := maximum(list[0])
-	assert.Error(t, err)
-	assert.Equal(t, 0, max)
-
-	for i := 1; i <= 5; i++ {
-		max, err = maximum(list[i])
-		assert.NoError(t, err)
-		assert.Equal(t, slices.Max(list[i]), max)
+	for _, l := range listB {
+		assert.Equal(t, l.out, maximum(l.in))
 	}
-
-	max, err = maximum(list[6])
-	assert.Error(t, err)
-	assert.Equal(t, 0, max)
 }
 
 func TestMaxChunks(t *testing.T) {
-	list := [][]int{
-		{},
-		{0},
-		{1},
-		{23, 45, 56},
-		{37, 56, 78, 43, 56, 56, 76},
-		{5, 5, 5, 5},
-		{-5, -6, 5},
+	var listB = []struct {
+		in  []int
+		out int
+	}{{[]int{0}, 0},
+		{[]int{1}, 1},
+		{[]int{23, 45, 56}, 56},
+		{[]int{37, 56, 78, 43, 56, 47, 87}, 87},
+		{[]int{5, 5, 5, 5}, 5},
+		{[]int{-5, -6, 5}, 5},
 	}
-
-	max, err := maximum(list[0])
-	assert.Error(t, err)
-	assert.Equal(t, 0, max)
-
-	for i := 1; i <= 5; i++ {
-		max, err = maximum(list[i])
-		assert.NoError(t, err)
-		assert.Equal(t, slices.Max(list[i]), max)
+	for _, l := range listB {
+		assert.Equal(t, l.out, maxChunks(l.in))
 	}
-
-	max, err = maximum(list[6])
-	assert.Error(t, err)
-	assert.Equal(t, 0, max)
 }
