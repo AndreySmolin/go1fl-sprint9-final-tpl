@@ -28,6 +28,9 @@ func generateRandomElements(size int) []int {
 
 // maximum returns the maximum number of elements.
 func maximum(data []int) int {
+	if len(data) <= 0 {
+		return 0
+	}
 	num := data[0]
 	for _, j := range data {
 		if num < j {
@@ -47,37 +50,22 @@ func maxChunks(data []int) int {
 	maxValues := make([]int, CHUNKS)
 	sizePart := len(data) / CHUNKS
 	if len(data) < CHUNKS {
-		sizePart = 1
+		return maximum(data)
 	}
 	for i := 0; i < CHUNKS; i++ {
 		initIndex := i * sizePart
 		finIndex := initIndex + sizePart
-		if initIndex >= len(data) {
-			maxValues[i] = 0
-			wg.Done()
-			continue
-		}
 		if finIndex > len(data) {
 			finIndex = len(data)
 		}
 		go func(partData []int, i int) {
 			defer wg.Done()
-			maxNum := partData[0]
-			for _, num := range partData {
-				if maxNum < num {
-					maxNum = num
-				}
-			}
+			maxNum := maximum(partData)
 			maxValues[i] = maxNum
 		}(data[initIndex:finIndex], i)
 	}
 	wg.Wait()
-	finMaxNum := maxValues[0]
-	for _, num := range maxValues {
-		if finMaxNum < num {
-			finMaxNum = num
-		}
-	}
+	finMaxNum := maximum(maxValues)
 	return finMaxNum
 }
 
